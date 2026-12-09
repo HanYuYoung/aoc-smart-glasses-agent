@@ -85,38 +85,31 @@ flowchart LR
 │       ├── AdminConsole.tsx        # 运营后台（看板、会话回放、PDF上传中心、RAG调试、安全配置）
 │       └── AgentFlowchartCorner.tsx # 角落实时 SVG 分层路由图 & 全屏交互式架构蓝图
 ├── 客服文档素材/                     # 官方产品彩页 + 5 页结构化技术手册 PDF
-├── .env.example                    # 环境变量配置模板
-└── 一键启动客服网页.bat              # Windows 一键启动并打开浏览器脚本
+└── .env.example                    # 环境变量配置模板
 ```
 
 ---
 
-## 快速启动
+## 快速启动（macOS / Linux / Windows 通用）
 
-### 1. 配置环境变量
 ```bash
+# 1. 克隆项目并配置环境变量（在 .env 中填入 DEEPSEEK_API_KEY；留空时自动降级为本地混合 RAG）
+git clone https://github.com/HanYuYoung/aoc-smart-glasses-agent.git
+cd aoc-smart-glasses-agent
 cp .env.example .env
-# 在 .env 中填入 DEEPSEEK_API_KEY（留空时自动降级为本地混合 RAG 兜底回答）
-```
 
-### 2. 安装依赖并构建前端
-```bash
-# 后端（Python 3.11+）
+# 2. 安装后端依赖（Python 3.11+）并构建前端（Node 20+）
 pip install -r backend/requirements.txt
-
-# 前端（Node 20+）
 cd frontend && npm install && npm run build && cd ..
+
+# 3. 启动服务
+python -m uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
 ```
 
-### 3. 启动服务
-```bash
-uvicorn app.main:app --app-dir backend --host 127.0.0.1 --port 8000
-```
+启动后在浏览器访问：
 - 客户顾问页：`http://127.0.0.1:8000/customer`
 - 运营后台：`http://127.0.0.1:8000/admin`
 - OpenAPI 文档：`http://127.0.0.1:8000/docs`
-
-*(Windows 用户亦可在完成依赖安装后直接双击根目录 `一键启动客服网页.bat`。)*
 
 ---
 
